@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--/*-- Head Section --*/-->
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Frog Prince – A Royal Crossing</title>
+
+    <!--/*--! Google Fonts: storybook elegance pairing --*/-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet" />
+
+    <!--/*-- Stylesheet Link --*/-->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<!--/*-- Body Section --*/-->
+
+<body>
+
+    <!--/*-- Splash / Title Screen --*/-->
+    <div id="splashScreen" class="screenOverlay active">
+        <div class="splashContent">
+            <div class="crownIcon">👑</div>
+            <h1 class="gameTitle">The Frog Prince</h1>
+            <p class="gameSubtitle">A Royal Crossing</p>
+            <p class="storySynopsis">
+                A spell has been cast upon the prince. Guide him across the enchanted
+                forest road and the treacherous river — back to the golden palace where
+                the princess awaits to break the curse.
+            </p>
+            <button id="startBtn" class="royalBtn">Begin the Journey</button>
+            <p class="controlsHint">
+                ↑ ↓ ← → arrow keys &nbsp;|&nbsp; W A S D &nbsp;|&nbsp; or tap the D-pad
+            </p>
+        </div>
+    </div>
+
+    <!--/*-- Game Over Screen --*/-->
+    <div id="gameOverScreen" class="screenOverlay">
+        <div class="splashContent">
+            <div class="crownIcon">💀</div>
+            <h2 class="gameTitle" id="gameOverTitle">The Curse Prevails…</h2>
+            <p class="storySynopsis" id="gameOverMsg">The prince did not make it.</p>
+            <p class="scoreDisplay">Score: <span id="finalScore">0</span></p>
+            <button id="retryBtn" class="royalBtn">Try Again</button>
+        </div>
+    </div>
+
+    <!--/*-- Victory Screen --*/-->
+    <div id="victoryScreen" class="screenOverlay">
+        <div class="splashContent">
+            <div class="crownIcon victory">✨👑✨</div>
+            <h2 class="gameTitle">Curse Broken!</h2>
+            <p class="storySynopsis">
+                The princess's kiss has restored the prince! The kingdom rejoices!
+            </p>
+            <p class="scoreDisplay">Score: <span id="victoryScore">0</span></p>
+            <button id="playAgainBtn" class="royalBtn">Play Again</button>
+        </div>
+    </div>
+
+    <!--/*-- Main Game Wrapper --*/-->
+    <div id="gameWrapper">
+
+        <!--/*-- HUD: Heads-Up Display --*/-->
+        <header id="gameHud">
+            <div class="hudItem">
+                <span class="hudLabel">Lives</span>
+                <span id="livesDisplay" class="hudValue">🐸 🐸 🐸</span>
+            </div>
+            <div class="hudItem hudCenter">
+                <span class="hudLabel">The Frog Prince</span>
+                <span id="levelDisplay" class="hudValue">Level <span id="currentLevel">1</span></span>
+            </div>
+            <div class="hudItem hudRight">
+                <span class="hudLabel">Score</span>
+                <span id="scoreDisplay" class="hudValue">0</span>
+            </div>
+        </header>
+
+        <!--/*-- Canvas Container --*/-->
+        <main id="canvasContainer">
+            <canvas id="gameCanvas"></canvas>
+
+            <!--/*-- Toast Notification --*/-->
+            <div id="toastMsg" class="toastNotification" aria-live="polite"></div>
+        </main>
+
+        <!--/*-- Mobile D-Pad Controls --*/-->
+        <div id="mobileControls" aria-label="Mobile directional controls">
+            <div class="dPad">
+                <button class="dPadBtn dPadUp" data-dir="up" aria-label="Move Up">▲</button>
+                <div class="dPadMiddleRow">
+                    <button class="dPadBtn dPadLeft" data-dir="left" aria-label="Move Left">◀</button>
+                    <div class="dPadCenter">🐸</div>
+                    <button class="dPadBtn dPadRight" data-dir="right" aria-label="Move Right">▶</button>
+                </div>
+                <button class="dPadBtn dPadDown" data-dir="down" aria-label="Move Down">▼</button>
+            </div>
+        </div>
+
+    </div><!-- /#gameWrapper -->
+
+    <!--/*-- JavaScript Link --*/-->
+    <script src="gameEngine.js"></script>
+</body>
+
+</html>

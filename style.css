@@ -1,0 +1,423 @@
+/*-- Root Variables & Theme --*/
+:root {
+    --colorGold: #e8c84a;
+    --colorGoldLight: #f5e08a;
+    --colorGoldDark: #a8892a;
+    --colorForest: #1a3a1a;
+    --colorRiver: #1a3a5c;
+    --colorNight: #0a0f1a;
+    --colorParchment: #f5ead0;
+    --colorRoyalPurple: #3d1a5c;
+    --colorEmerald: #2d6a3f;
+    --colorScarlet: #8b1a1a;
+
+    --fontDisplay: 'Cinzel Decorative', serif;
+    --fontBody: 'Lora', serif;
+
+    --hudHeight: 64px;
+    --mobileCtrlHeight: 160px;
+    --borderRoyal: 2px solid var(--colorGold);
+    --glowGold: 0 0 18px rgba(232, 200, 74, 0.6);
+    --shadowDeep: 0 8px 32px rgba(0, 0, 0, 0.7);
+}
+
+/*-- Reset & Base --*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--colorNight);
+    color: var(--colorParchment);
+    font-family: var(--fontBody);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/*-- Screen Overlay (Splash / Game Over / Victory) --*/
+.screenOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 50% 40%,
+            rgba(61, 26, 92, 0.92) 0%,
+            rgba(10, 15, 26, 0.97) 100%);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.screenOverlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/*-- Splash Content Card --*/
+.splashContent {
+    text-align: center;
+    max-width: 560px;
+    width: 90%;
+    padding: 2.5rem 2rem;
+    border: var(--borderRoyal);
+    border-radius: 4px;
+    background: linear-gradient(160deg,
+            rgba(30, 15, 50, 0.95) 0%,
+            rgba(15, 25, 40, 0.95) 100%);
+    box-shadow: var(--shadowDeep), inset 0 0 60px rgba(232, 200, 74, 0.04),
+        0 0 0 1px rgba(232, 200, 74, 0.15);
+    animation: fadeSlideUp 0.6s ease both;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*-- Crown Icon --*/
+.crownIcon {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: 0.6rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.crownIcon.victory {
+    animation: floatBig 2s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes floatBig {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.05);
+    }
+}
+
+/*-- Game Title --*/
+.gameTitle {
+    font-family: var(--fontDisplay);
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    color: var(--colorGold);
+    text-shadow: 0 2px 12px rgba(232, 200, 74, 0.5);
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
+}
+
+/*-- Game Subtitle --*/
+.gameSubtitle {
+    font-family: var(--fontBody);
+    font-style: italic;
+    font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+    color: var(--colorGoldLight);
+    margin-bottom: 1.2rem;
+    opacity: 0.85;
+}
+
+/*-- Story Synopsis --*/
+.storySynopsis {
+    font-size: clamp(0.82rem, 2vw, 1rem);
+    line-height: 1.7;
+    color: var(--colorParchment);
+    opacity: 0.8;
+    margin-bottom: 1.8rem;
+}
+
+/*-- Royal Button --*/
+.royalBtn {
+    display: inline-block;
+    padding: 0.75rem 2.5rem;
+    font-family: var(--fontDisplay);
+    font-size: clamp(0.75rem, 2vw, 0.95rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--colorNight);
+    background: linear-gradient(135deg, var(--colorGoldLight) 0%, var(--colorGold) 50%, var(--colorGoldDark) 100%);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: var(--glowGold), var(--shadowDeep);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    margin-bottom: 1rem;
+}
+
+.royalBtn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 0 28px rgba(232, 200, 74, 0.9), var(--shadowDeep);
+    filter: brightness(1.1);
+}
+
+.royalBtn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/*-- Controls Hint --*/
+.controlsHint {
+    font-size: clamp(0.72rem, 1.8vw, 0.85rem);
+    color: var(--colorGoldLight);
+    opacity: 0.55;
+    margin-top: 0.2rem;
+}
+
+/*-- Score Display --*/
+.scoreDisplay {
+    font-family: var(--fontDisplay);
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--colorGold);
+    margin-bottom: 1.2rem;
+}
+
+/*-- Game Wrapper --*/
+#gameWrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--colorNight);
+}
+
+/*-- HUD --*/
+#gameHud {
+    width: 100%;
+    height: var(--hudHeight);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.2rem;
+    background: linear-gradient(90deg,
+            rgba(10, 15, 26, 0.98) 0%,
+            rgba(20, 10, 35, 0.98) 50%,
+            rgba(10, 15, 26, 0.98) 100%);
+    border-bottom: 1px solid rgba(232, 200, 74, 0.3);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+    flex-shrink: 0;
+    z-index: 10;
+}
+
+.hudItem {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 80px;
+}
+
+.hudItem.hudCenter {
+    align-items: center;
+    flex: 1;
+}
+
+.hudItem.hudRight {
+    align-items: flex-end;
+}
+
+.hudLabel {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--colorGold);
+    opacity: 0.7;
+    font-family: var(--fontDisplay);
+}
+
+.hudValue {
+    font-family: var(--fontDisplay);
+    font-size: clamp(0.78rem, 2vw, 1rem);
+    color: var(--colorGoldLight);
+    text-shadow: 0 0 10px rgba(232, 200, 74, 0.4);
+}
+
+/*-- Canvas Container --*/
+#canvasContainer {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /*--! Background image hard-coded here; JS draws only game elements on top --*/
+    background-image: url('../imges/froggerBGSettings.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+#gameCanvas {
+    display: block;
+    /*--! Canvas dimensions are set dynamically in JS --*/
+    /*--! Background is transparent so #canvasContainer CSS bg image shows through --*/
+    background: transparent;
+    image-rendering: auto;
+}
+
+/*-- Toast Notification --*/
+.toastNotification {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(10, 15, 26, 0.92);
+    border: 1px solid var(--colorGold);
+    border-radius: 3px;
+    padding: 0.5rem 1.4rem;
+    font-family: var(--fontDisplay);
+    font-size: 0.82rem;
+    color: var(--colorGold);
+    letter-spacing: 0.06em;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    white-space: nowrap;
+    box-shadow: var(--glowGold);
+    z-index: 20;
+}
+
+.toastNotification.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/*-- Mobile D-Pad Controls --*/
+#mobileControls {
+    flex-shrink: 0;
+    display: none;
+    /*--! Shown via JS on touch devices --*/
+    align-items: center;
+    justify-content: center;
+    height: var(--mobileCtrlHeight);
+    background: linear-gradient(0deg,
+            rgba(10, 15, 26, 1) 0%,
+            rgba(10, 15, 26, 0.85) 100%);
+    border-top: 1px solid rgba(232, 200, 74, 0.2);
+    padding: 0.6rem 0;
+}
+
+/*-- D-Pad Layout --*/
+.dPad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.dPadMiddleRow {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dPadCenter {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    background: rgba(232, 200, 74, 0.08);
+    border-radius: 50%;
+}
+
+/*-- D-Pad Buttons --*/
+.dPadBtn {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(145deg,
+            rgba(61, 26, 92, 0.85) 0%,
+            rgba(30, 15, 50, 0.95) 100%);
+    border: 1px solid rgba(232, 200, 74, 0.4);
+    border-radius: 6px;
+    color: var(--colorGold);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s, transform 0.1s, box-shadow 0.1s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.dPadBtn:active,
+.dPadBtn.pressed {
+    background: linear-gradient(145deg,
+            rgba(232, 200, 74, 0.3) 0%,
+            rgba(168, 137, 42, 0.4) 100%);
+    box-shadow: 0 0 12px rgba(232, 200, 74, 0.5);
+    transform: scale(0.93);
+}
+
+/*-- Responsive: Show D-Pad on Touch / Small Screens --*/
+@media (hover: none) and (pointer: coarse),
+(max-width: 600px) {
+    #mobileControls {
+        display: flex;
+    }
+}
+
+/*-- Responsive: HUD compact on small screens --*/
+@media (max-width: 480px) {
+    #gameHud {
+        padding: 0 0.7rem;
+    }
+
+    .hudLabel {
+        font-size: 0.55rem;
+    }
+
+    .hudValue {
+        font-size: 0.75rem;
+    }
+
+    .dPadBtn {
+        width: 46px;
+        height: 46px;
+        font-size: 1rem;
+    }
+
+    .dPadCenter {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/*-- Canvas Pixel Crisp for high DPI --*/
+@media (-webkit-min-device-pixel-ratio: 2),
+(min-resolution: 192dpi) {
+    #gameCanvas {
+        image-rendering: auto;
+    }
+}
